@@ -1,0 +1,87 @@
+<div class="sidebar">
+        <div>
+            <div class="logo">HealthChain</div>
+            <div class="nav-links">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Appointments</a>
+                <a href="#">Patients</a>
+                <a href="#">Prescriptions</a>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Clinic Overview</h1>
+            <div class="user-badge" id="userRoleBadge">Role: Doctor</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Today's Appointments</h3>
+                <p>18</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Patients</h3>
+                <p>1,240</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Reports</h3>
+                <p>5</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Doctors</h3>
+                <p>4</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h2>Upcoming Appointments</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Time</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sarah Ahmed</td>
+                        <td>10:00 AM</td>
+                        <td>Cardiology</td>
+                        <td><span class="status confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Omar Hassan</td>
+                        <td>10:45 AM</td>
+                        <td>Dermatology</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mona Khaled</td>
+                        <td>11:30 AM</td>
+                        <td>General Medicine</td>
+                        <td><span class="status confirmed">Confirmed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const savedRole = localStorage.getItem('userRole');
+        if (savedRole) {
+            document.getElementById('userRoleBadge').textContent = 'Role: ' + savedRole;
+        }
+
+        function logout() {
+            localStorage.removeItem('userRole');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthChain - Clinic Management System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h1 { color: #0284c7; margin-bottom: 10px; }
+    p { color: #64748b; margin-bottom: 25px; }
+    select, input, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    button {
+      background-color: #0284c7;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0369a1; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>HealthChain</h1>
+    <p>Smart Clinic Management Platform</p>
+    
+    <select id="role">
+      <option value="patient">Login as Patient</option>
+      <option value="doctor">Login as Doctor</option>
+    </select>
+    
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="password" id="password" placeholder="Password" required>
+    
+    <button onclick="login()">Login</button>
+  </div>
+
+  <script>
+    function login() {
+      const role = document.getElementById('role').value;
+      alert('Login successful as: ' + role);
+    }
+  </script>
+
+</body>
+</html>
