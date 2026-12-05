@@ -62,11 +62,12 @@
   </div>
 
   <script>
-    function login() {
-      const role = document.getElementById('role').value;
-      alert('Login successful as: ' + role);
-    }
-  </script>
-
+        function login() {
+            const role = document.getElementById('role').value;
+            localStorage.setItem('userRole', role);
+            alert('Login successful as: ' + role);
+            window.location.href = 'dashboard.html';
+        }
+    </script>
 </body>
 </html>
