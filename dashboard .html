@@ -73,7 +73,10 @@
 
     <script>
         const savedRole = localStorage.getItem('userRole');
-        if (savedRole) {
+        if (!savedRole) {
+            alert('Access Denied! Please login first.');
+            window.location.href = 'index.html';
+        } else {
             document.getElementById('userRoleBadge').textContent = 'Role: ' + savedRole;
         }
 
