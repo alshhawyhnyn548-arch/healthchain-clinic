@@ -68,10 +68,21 @@
                     </tr>
                 </tbody>
             </table>
+        <div class="table-container" style="margin-bottom: 25px;">
+            <h2>Book New Appointment</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <input type="text" id="patientName" placeholder="Patient Name" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; flex: 1;">
+                <input type="time" id="appointmentTime" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                <select id="department" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                </select>
+                <button onclick="addAppointment()" style="background-color: #0284c7; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold;">Add Appointment</button>
+            </div>
         </div>
-    </div>
-
-    <script>
+        <script>
         const savedRole = localStorage.getItem('userRole');
         if (!savedRole) {
             alert('Access Denied! Please login first.');
@@ -86,5 +97,5 @@
         }
     </script>
 
-</body>
+<tbody id="appointmentsTable">
 </html>
